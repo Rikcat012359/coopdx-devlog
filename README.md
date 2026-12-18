@@ -20,7 +20,9 @@ O exe **não contém mecânicas**: tudo vem deste repositório.
 ## Editar mecânicas sem mexer no exe
 - Mudou valores/limites/presets em `data/mechanics.json` → **Recarregar do site** no exe.
 - Mudou a lógica em `mod/mechanics.lua` → **Sincronizar mod** e reinicie o jogo.
-- Variáveis novas: `devlog_var("nome", padrão)` no Lua; leia como `DEV.nome`.
+- Variáveis novas: `devlog_var("nome", padrão)` em `mod/mechanics.lua`; leia como `DEV.nome`.
+- Importante: **você precisa ser o host** (ou jogar solo) com o mod ativado no menu Mods. Quem entra no servidor de outra pessoa só roda os mods do host.
+- Digite `/devlog` no chat do jogo para ver se a ponte está funcionando.
 
 O GitHub demora uns minutos para atualizar arquivos "raw". Outro repositório? Crie `devlog_config.json` ao lado do exe: `{"base_url": "https://raw.githubusercontent.com/USUARIO/REPO/main/"}`.
 

@@ -1,5 +1,14 @@
--- MECÂNICAS: edite este arquivo no repositório e use "Sincronizar mod" no DevLog.exe.
--- Os valores abaixo podem ser alterados ao vivo pelo exe (veja data/mechanics.json).
+-- MECÂNICAS: edite este arquivo no GitHub e use "Sincronizar mod" no DevLog.exe.
+-- Funciona em qualquer ordem de carregamento: só declara variáveis e registra hooks.
+
+DEV = DEV or {}
+DEVLOG_VARS = DEVLOG_VARS or {}
+
+-- devlog_var("nome", padrão): cria uma variável que o exe mostra e altera ao vivo (leia como DEV.nome)
+local function devlog_var(name, default)
+    DEV[name] = default
+    table.insert(DEVLOG_VARS, name)
+end
 
 devlog_var("jump_boost", 0)   -- soma à velocidade vertical ao começar um pulo
 devlog_var("lock_health", 0)  -- 1 = vida sempre cheia
