@@ -1,0 +1,4 @@
+{
+  "mod_name": "devlog-bridge",
+  "files": ["main.lua", "mechanics.lua"]
+}

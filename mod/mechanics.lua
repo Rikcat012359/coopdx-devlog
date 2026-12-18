@@ -1,0 +1,19 @@
+-- MECÂNICAS: edite este arquivo no repositório e use "Sincronizar mod" no DevLog.exe.
+-- Os valores abaixo podem ser alterados ao vivo pelo exe (veja data/mechanics.json).
+
+devlog_var("jump_boost", 0)   -- soma à velocidade vertical ao começar um pulo
+devlog_var("lock_health", 0)  -- 1 = vida sempre cheia
+
+local prevAction = 0
+
+hook_event(HOOK_MARIO_UPDATE, function(m)
+    if m.playerIndex ~= 0 then return end
+
+    local jumping = (m.action == ACT_JUMP or m.action == ACT_DOUBLE_JUMP or m.action == ACT_TRIPLE_JUMP)
+    if jumping and m.action ~= prevAction then
+        m.vel.y = m.vel.y + DEV.jump_boost
+    end
+    prevAction = m.action
+
+    if DEV.lock_health == 1 then m.health = 0x880 end
+end)

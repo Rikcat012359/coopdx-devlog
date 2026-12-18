@@ -1,0 +1,15 @@
+{
+  "variables": {
+    "jump_boost":  { "desc": "Impulso extra no pulo",       "min": 0, "max": 100, "group": "Pulo" },
+    "lock_health": { "desc": "1 = vida infinita",           "min": 0, "max": 1,   "group": "Teste" },
+    "pos.x":       { "desc": "Posição X do Mario" },
+    "pos.y":       { "desc": "Posição Y do Mario" },
+    "pos.z":       { "desc": "Posição Z do Mario" },
+    "health":      { "desc": "Vida (0x880 = 2176 = cheia)", "min": 0, "max": 2176 }
+  },
+  "presets": {
+    "Normal":      { "jump_boost": 0,  "lock_health": 0 },
+    "Super pulo":  { "jump_boost": 40, "lock_health": 0 },
+    "Modo teste":  { "jump_boost": 20, "lock_health": 1 }
+  }
+}
